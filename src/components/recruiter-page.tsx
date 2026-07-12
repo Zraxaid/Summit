@@ -10,7 +10,6 @@ import {
   QuarterlyChartSection,
   StatTriadSection,
   SwitcherSection,
-  TestimonialCarousel,
 } from "@/components/sections";
 import { RecruiterClosingQuoteSection } from "@/components/sections/recruiter-closing-quote";
 import { RecruiterHero } from "@/components/sections/recruiter-hero";
@@ -57,11 +56,6 @@ export function RecruiterPage({ recruiter }: { recruiter: Recruiter }) {
       <FastFiveSection />
       <PerformanceDashboardSection />
       <FounderSection />
-
-      <TestimonialCarousel
-        items={homeData.secondaryTestimonials}
-        eyebrow={siteCopy.routes.home.sections.testimonialsSecondary.eyebrow}
-      />
 
       <RecruiterInstagramSection recruiter={recruiter} />
       <PartnershipSection />

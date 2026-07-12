@@ -80,7 +80,7 @@ export const louisArmitage: Recruiter = {
   ],
   social: {
     instagram: summitLinks.social.instagram,
-    tiktok: summitLinks.social.tiktok,
+    x: summitLinks.social.x,
     linkedin: summitLinks.social.linkedin,
   },
   directContact: {

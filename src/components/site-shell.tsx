@@ -94,11 +94,11 @@ function LinkedinGlyph({ size = 18 }: { size?: number }) {
   );
 }
 
-function TiktokGlyph({ size = 18 }: { size?: number }) {
+function XGlyph({ size = 18 }: { size?: number }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" width={size} height={size}>
       <path
-        d="M14 3c.6 2 1.8 3.4 4 4.1V10a7.4 7.4 0 0 1-4-1.2v6.1a5.2 5.2 0 1 1-4.4-5.1v2.8a2.4 2.4 0 1 0 1.6 2.3V3H14Z"
+        d="M17.53 3H20.5l-6.51 7.44L21.75 21h-5.9l-4.62-6.04L5.94 21H2.97l6.96-7.96L2.5 3h6.04l4.18 5.52L17.53 3Zm-1.04 16.2h1.64L7.6 4.72H5.84L16.49 19.2Z"
         fill="currentColor"
       />
     </svg>
@@ -108,7 +108,7 @@ function TiktokGlyph({ size = 18 }: { size?: number }) {
 const socialIcons = {
   instagram: InstagramGlyph,
   linkedin: LinkedinGlyph,
-  tiktok: TiktokGlyph,
+  x: XGlyph,
 } as const;
 
 export function useJoinTeamModal() {

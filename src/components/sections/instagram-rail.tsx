@@ -14,7 +14,6 @@ export function InstagramRailSection() {
   return (
     <section className="instagram-section">
       <Reveal className="section-intro">
-        <p className="eyebrow">{siteCopy.routes.home.sections.instagram.eyebrow}</p>
         <h2>{siteCopy.routes.home.sections.instagram.headline}</h2>
       </Reveal>
 

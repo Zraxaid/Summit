@@ -69,14 +69,6 @@ export function PartnershipSection() {
                 <PartnerLink key={partner.id} partner={partner} index={index} />
               ))}
             </div>
-            <a
-              href={homeData.founder.followUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link-cta"
-            >
-              {siteCopy.routes.home.sections.partnership.ctaLabel}
-            </a>
           </div>
         </div>
       </Reveal>

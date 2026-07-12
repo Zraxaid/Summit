@@ -11,8 +11,8 @@ import { homeData } from "@/lib/site-data";
 const CHART_WIDTH = 560;
 const CHART_HEIGHT = 280;
 const PADDING = 32;
-const Y_MIN = 9;
-const Y_MAX = 91;
+const Y_MIN = 0;
+const Y_MAX = 400;
 
 export function QuarterlyChartSection() {
   const reduceMotion = useReducedMotion();
@@ -39,7 +39,7 @@ export function QuarterlyChartSection() {
         <svg
           viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
           className="quarterly-chart"
-          aria-label="Quarterly growth chart"
+          aria-label="2026 monthly team production chart"
         >
           <line x1={PADDING} y1={CHART_HEIGHT - 40} x2={CHART_WIDTH - PADDING} y2={CHART_HEIGHT - 40} />
           <line x1={PADDING} y1={24} x2={PADDING} y2={CHART_HEIGHT - 40} />
@@ -71,7 +71,7 @@ export function QuarterlyChartSection() {
                   {homeData.quarterly.labels[index]}
                 </text>
                 <text x={x} y={y - 12} textAnchor="middle">
-                  ${value}k
+                  ${value}K
                 </text>
               </g>
             );

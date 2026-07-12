@@ -15,13 +15,12 @@ const summitPhoneRaw = "+18052313858";
 const SUMMIT_HOME = "https://www.summitfinancialrecruiting.com/";
 const summitSocial = {
   instagram: "https://www.instagram.com/summitimpactgroup/",
-  tiktok: SUMMIT_HOME,
-  linkedin: SUMMIT_HOME,
+  x: "https://x.com/SummitImpactG",
+  linkedin: "https://www.linkedin.com/company/summit-impact-group",
 };
 
 export const summitLinks = {
   social: summitSocial,
-  founderProfile: "https://www.instagram.com/deanz4syth/",
   testimonialVideo: summitSocial.instagram,
   instagramPost: summitSocial.instagram,
 } as const;
@@ -33,7 +32,7 @@ export const footerData = {
   phoneRaw: summitPhoneRaw,
   social: [
     { id: "instagram", label: "Instagram", url: summitSocial.instagram },
-    { id: "tiktok", label: "TikTok", url: summitSocial.tiktok },
+    { id: "x", label: "X", url: summitSocial.x },
     { id: "linkedin", label: "LinkedIn", url: summitSocial.linkedin },
   ],
   partners: [
@@ -142,7 +141,7 @@ export const homeData = {
     caption: homeSections.quarterlyChart.eyebrow,
     axisLabel: homeSections.quarterlyChart.axisLabel,
     labels: homeSections.quarterlyChart.xAxisLabels,
-    values: [9, 24, 51, 91],
+    values: [48.7, 145.3, 128.7, 221.5, 196.3, 378],
   },
   missionStatement: homeSections.missionEssay.body,
   missionEmphasized: homeSections.missionEssay.emphasizedPhrases,
@@ -179,18 +178,14 @@ export const homeData = {
     title: homeSections.performance.headline,
     body: homeSections.performance.body,
     kpis: homeSections.performance.kpis,
-    writers: [165, 854, 1987],
-    production: [8, 22.8, 84],
   },
   founder: {
     eyebrow: homeSections.founder.eyebrow,
     headline: homeSections.founder.headline,
     body: homeSections.founder.body,
-    followUrl: summitLinks.founderProfile,
     image: photos.founder,
     imageAlt: homeSections.founder.imageAlt,
   },
-  secondaryTestimonials: joinTestimonials(homeSections.testimonialsSecondary.items),
   instagram: homeSections.instagram.cards.map((title, index) => ({
     title,
     image: photos.instagramCards[index],

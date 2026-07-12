@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 import { PhotoPanel, Reveal, easings } from "@/components/motion";
-import { siteCopy } from "@/lib/copy";
 import { homeData } from "@/lib/site-data";
 
 export function FounderSection() {
@@ -35,9 +34,6 @@ export function FounderSection() {
             {homeData.founder.headline}
           </motion.h2>
           <p>{homeData.founder.body}</p>
-          <a href={homeData.founder.followUrl} target="_blank" rel="noopener noreferrer">
-            {siteCopy.routes.home.sections.founder.ctaLabel}
-          </a>
         </div>
       </Reveal>
     </section>

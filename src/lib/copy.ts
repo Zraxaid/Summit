@@ -10,11 +10,11 @@ export const siteCopy = {
     footer: {
       brandWordmark: "SUMMIT IMPACT GROUP",
       contactHeading: "Contact Info",
-      address: "Miami, FL and remote nationwide",
+      address: "Miami, FL",
       emailLabel: "summitimpactgroup@gmail.com",
       phoneLabel: "(805) 231-3858",
       followHeading: "Follow Us",
-      socialLabels: ["Instagram", "TikTok", "LinkedIn"],
+      socialLabels: ["Instagram", "X", "LinkedIn"],
       partnersHeading: "Our Partners",
       copyrightLine: "© 2026 Summit Impact Group",
       legalLinks: ["Terms of Use", "Privacy Policy"],
@@ -115,11 +115,11 @@ export const siteCopy = {
           ctaLabel: "JOIN THE TEAM",
         },
         quarterlyChart: {
-          eyebrow: "AVERAGE EARNINGS IN 1ST 3 MONTHS",
+          eyebrow: "2026 MONTHLY PRODUCTION",
           headline: "Early proof that the system moves.",
-          axisLabel: "PRODUCTION ($)",
-          yAxisValues: ["$0", "$25K", "$50K", "$75K", "$100K"],
-          xAxisLabels: ["JAN-MARCH", "APRIL-JUNE", "JULY-SEPT", "OCT-DEC"],
+          axisLabel: "TEAM PRODUCTION ($)",
+          yAxisValues: ["$0", "$100K", "$200K", "$300K", "$400K"],
+          xAxisLabels: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN"],
         },
         missionEssay: {
           body:
@@ -137,7 +137,6 @@ export const siteCopy = {
         },
         testimonialsPrimary: {
           eyebrow: "WHY I CHOSE SUMMIT",
-          watchLabel: "WATCH THE VIDEO >",
           items: [
             {
               id: "dayethan",
@@ -243,10 +242,8 @@ export const siteCopy = {
           body:
             "The model is built to help new writers ramp fast while still producing real year-over-year growth.",
           kpis: [
-            { label: "2025 TOTAL PRODUCTION", value: "$84,022,378" },
-            { label: "2025 NEW WRITERS", value: "1,987" },
-            { label: "2024 TOTAL PRODUCTION", value: "$22.8M" },
-            { label: "2023 NEW WRITERS", value: "165" },
+            { label: "2026 YTD PRODUCTION", value: "$1,172,409" },
+            { label: "ACTIVE AGENTS ON THE TEAM", value: "21" },
           ],
           outlineLabel: "JOIN ONE OF THE FASTEST GROWING AGENCIES IN THE NATION.",
           ctaLabel: "JOIN THE TEAM",
@@ -256,33 +253,9 @@ export const siteCopy = {
           headline: "WEALTH GROWTH EXPERTISE AT THE SPEED OF REAL LIFE",
           body:
             "Brendan built Summit with one objective: make it easier for driven people to find a real system, real mentorship, and real momentum. The standard is speed with structure, not speed without support.",
-          ctaLabel: "FOLLOW BRENDAN",
           imageAlt: "Black and white founder portrait looking toward the camera.",
         },
-        testimonialsSecondary: {
-          eyebrow: "WHY I STAYED",
-          watchLabel: "WATCH THE VIDEO >",
-          items: [
-            {
-              id: "mia",
-              quote:
-                "When the culture, training, and systems all line up, performance stops feeling accidental. That is the difference here.",
-              name: "MIA CARTER",
-              role: "Field Leader",
-              imageAlt: "Portrait of a field leader smiling in a studio setting.",
-            },
-            {
-              id: "jordan",
-              quote:
-                "This is what a real ramp looks like for hungry people: speed, clarity, support, and a room that expects more from you.",
-              name: "JORDAN VALE",
-              role: "Agency Builder",
-              imageAlt: "Portrait of an agency builder seated by a window.",
-            },
-          ],
-        },
         instagram: {
-          eyebrow: "FOLLOW BRENDAN",
           headline: "Culture, wins, and recruiting momentum in real time.",
           platformLabel: "INSTAGRAM",
           cards: [
@@ -300,7 +273,6 @@ export const siteCopy = {
         partnership: {
           eyebrow: "PARTNERSHIP",
           headline: "RAISING LIFESTYLES AND INCOMES WITH THE HELP OF OUR PARTNERS",
-          ctaLabel: "WATCH VIDEOS >",
           imageAlt: "Summit team in a dimly lit office celebrating a strong recruiting week.",
         },
         finalCta: {

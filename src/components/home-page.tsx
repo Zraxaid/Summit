@@ -61,11 +61,6 @@ export function HomePage() {
       <PerformanceDashboardSection />
       <FounderSection />
 
-      <TestimonialCarousel
-        items={homeData.secondaryTestimonials}
-        eyebrow={siteCopy.routes.home.sections.testimonialsSecondary.eyebrow}
-      />
-
       <InstagramRailSection />
       <PartnershipSection />
       <FinalCtaSection />

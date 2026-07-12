@@ -45,7 +45,7 @@ export type RecruiterClosingQuote = {
 
 export type RecruiterSocial = {
   instagram?: string;
-  tiktok?: string;
+  x?: string;
   linkedin?: string;
 };
 
