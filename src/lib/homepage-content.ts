@@ -12,7 +12,7 @@ export const homepageNav = [
 export const homepage = {
   bookingUrl: 'https://calendar.app.google/YsqNLRLM1kN9jatv7',
   applyUrl: '/apply',
-  videoUrl: 'https://www.summitimpactgroup.co/videos/hero-loop.mp4',
+  videoUrl: '/videos/hero-loop.mp4',
   hero: { title: 'Recruiting that moves.', lead: 'A life insurance team in Miami and nationwide. See the work, see the numbers, and see if Summit fits.' },
   /* Owner-confirmed Nov 26, 2026: 80% base, direct contracts, in-house leads/CRM/VAs, 1:1 mentorship, leadership. */
   benefits: [
