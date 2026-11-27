@@ -5,6 +5,7 @@ import { redactForLog } from '@/lib/lead/handler';
 import { APPLY_LIMITS, LICENSE_STATUS, parseApplication, socialLink, type ValidApplication } from '@/lib/apply/schema';
 
 export const dynamic = 'force-dynamic';
+const APPLY_RECIPIENT = 'recruiting@summitimpactgroup.co';
 const NO_STORE = { 'Cache-Control': 'no-store' };
 
 function esc(s: string) {
@@ -54,7 +55,9 @@ export async function POST(request: Request) {
   const parsed = parseApplication(body);
   if (!parsed.ok) return NextResponse.json({ ok: false, message: 'Please fix the highlighted fields.', errors: parsed.errors }, { status: 400, headers: NO_STORE });
 
-  const notifier = createResendNotifier(process.env);
+  // Applications go to the recruiting inbox. APPLY_NOTIFICATION_EMAIL (comma-separated) overrides it.
+  // Requires LEAD_NOTIFICATION_FROM on a verified domain (live: leads@summitimpactgroup.co).
+  const notifier = createResendNotifier({ ...process.env, LEAD_NOTIFICATION_EMAIL: process.env.APPLY_NOTIFICATION_EMAIL?.trim() || APPLY_RECIPIENT });
   if (!notifier.configured || notifier.routing.recipients.length === 0) {
     console.warn(JSON.stringify({ scope: 'apply', event: 'apply.notify_unconfigured' }));
     return NextResponse.json({ ok: false, message: 'We couldn’t send your application. Please try again in a moment.' }, { status: 503, headers: NO_STORE });
