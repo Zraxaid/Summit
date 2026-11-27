@@ -107,7 +107,7 @@ export function ClimbScene({ series }: { series: readonly Point[] }) {
     return () => cancelAnimationFrame(raf);
   }, [index, series]);
 
-  const badge = index === 0 ? 'First policies' : geo.record[index] ? 'New high' : null;
+  const badge = index > 0 && geo.record[index] ? 'New high' : null;
   const last = geo.pts[n - 1];
   const latestIsPeak = geo.peakIndex === n - 1;
 
@@ -145,7 +145,7 @@ export function ClimbScene({ series }: { series: readonly Point[] }) {
             </p>
           </div>
           <p className="visually-hidden">
-            {`Summit's team submitted ${last.display} in annual premium in ${last.label}${latestIsPeak ? ', our biggest month so far' : ''}. The first policies were written in ${geo.pts[0].label}.`}
+            {`Summit's team submitted ${last.display} in annual premium in ${last.label}${latestIsPeak ? ', our biggest month so far' : ''}. The chart starts in ${geo.pts[0].label}.`}
           </p>
 
           <div className="summit-scene-chart">

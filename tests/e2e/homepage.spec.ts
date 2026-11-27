@@ -43,8 +43,8 @@ test.describe("home page (Nov 23 owner brief)", () => {
     await page.goto("/");
     const scene = page.locator("#our-numbers");
     await expect(scene.locator("table caption")).toHaveText(/submitted annual premium by month/i);
-    await expect(scene.locator("table tbody tr")).toHaveCount(13);
-    await expect(scene.locator("table tbody tr").first()).toContainText("October 2025");
+    await expect(scene.locator("table tbody tr")).toHaveCount(10);
+    await expect(scene.locator("table tbody tr").first()).toContainText("January 2026");
     await expect(scene.locator("table tbody tr").last()).toContainText("October 2026");
     await expect(page.locator("body")).not.toContainText(/since Oct 2025|all.time|year to date|policies in|agents writing|agents at \$10K/i);
     await expect(page.locator("body")).not.toContainText(/Producing|agents he leads|Top producer/i);
