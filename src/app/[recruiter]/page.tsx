@@ -21,24 +21,28 @@ export async function generateMetadata({
   }
 
   const isPublic = recruiter.visibility === "public";
+  // Built from the verified name only. recruiter.metadata still holds legacy
+  // placeholder copy ("exclusive leads") that is not approved for publishing.
+  const title = `Apply with ${recruiter.name}`;
+  const description = `Apply to Summit Impact Group through ${recruiter.name}'s referral link. 1099, commission-based life insurance roles with team training and support.`;
 
   return {
-    title: recruiter.metadata.title,
-    description: recruiter.metadata.description,
+    title,
+    description,
     alternates: { canonical: `/${recruiter.slug}` },
     robots: isPublic
       ? { index: true, follow: true }
       : { index: false, follow: false },
     openGraph: {
-      title: recruiter.metadata.title,
-      description: recruiter.metadata.description,
+      title,
+      description,
       url: `/${recruiter.slug}`,
       images: [{ url: `/${recruiter.slug}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: recruiter.metadata.title,
-      description: recruiter.metadata.description,
+      title,
+      description,
       images: [`/${recruiter.slug}/opengraph-image`],
     },
   };

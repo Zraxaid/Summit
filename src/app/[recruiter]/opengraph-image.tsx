@@ -5,6 +5,7 @@ import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 
 import { getAllRecruiterSlugs, getRecruiter } from "@/lib/recruiters";
+import { siteConfig } from "@/lib/site-config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -131,7 +132,7 @@ export default async function RecruiterOgImage({
               textTransform: "uppercase",
             }}
           >
-            Recruiting at Summit
+            Apply with
           </span>
           <strong
             style={{
@@ -151,8 +152,7 @@ export default async function RecruiterOgImage({
               textTransform: "uppercase",
             }}
           >
-            {recruiter.role}
-            {recruiter.city ? ` · ${recruiter.city}` : ""}
+            Summit Impact Group
           </span>
         </div>
 
@@ -166,7 +166,7 @@ export default async function RecruiterOgImage({
             color: "#9ea5b8",
           }}
         >
-          summitfinancialrecruiting.com/{recruiter.slug}
+          {`${siteConfig.domainLabel}/${recruiter.slug}`}
         </span>
       </div>
     ),

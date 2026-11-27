@@ -1,5 +1,4 @@
 import type { LegalSection } from "@/lib/site-data";
-import { siteCopy } from "@/lib/copy";
 
 export function LegalPage({
   title,
@@ -12,33 +11,35 @@ export function LegalPage({
 }) {
   return (
     <div className="legal-page">
-      <section className="legal-hero">
-        <p className="eyebrow">{siteCopy.global.legal.eyebrow}</p>
-        <h1>{title}</h1>
-        <p>{intro}</p>
+      <section className="legal-hero" aria-labelledby="page-title">
+        <div className="container">
+          <p className="eyebrow">Summit Impact Group</p>
+          <h1 id="page-title">{title}</h1>
+          <p className="lead">{intro}</p>
+        </div>
       </section>
-      <section className="legal-layout">
-        <aside className="legal-toc">
-          <h2>{siteCopy.global.legal.tocHeading}</h2>
-          <nav aria-label={`${title} table of contents`}>
+      <div className="container legal-layout">
+        <nav className="legal-toc" aria-label={`${title} sections`}>
+          <h2>On this page</h2>
+          <ol>
             {sections.map((section) => (
-              <a key={section.slug} href={`#${section.slug}`}>
-                {section.title}
-              </a>
+              <li key={section.slug}>
+                <a href={`#${section.slug}`}>{section.title}</a>
+              </li>
             ))}
-          </nav>
-        </aside>
+          </ol>
+        </nav>
         <div className="legal-sections">
           {sections.map((section) => (
-            <section id={section.slug} key={section.slug} className="legal-card">
-              <h2>{section.title}</h2>
+            <section id={section.slug} key={section.slug} aria-labelledby={`${section.slug}-h`}>
+              <h2 id={`${section.slug}-h`}>{section.title}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </section>
           ))}
         </div>
-      </section>
+      </div>
     </div>
   );
 }

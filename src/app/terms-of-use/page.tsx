@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/legal-page";
-import { siteCopy } from "@/lib/copy";
-import { termsSections } from "@/lib/site-data";
+import { termsIntro, termsSections } from "@/lib/legal-content";
 
 export const metadata: Metadata = {
-  title: siteCopy.routes.termsOfUse.title,
-  description: siteCopy.routes.termsOfUse.intro,
+  title: "Terms of Use",
+  description: termsIntro,
   alternates: { canonical: "/terms-of-use" },
 };
 
 export default function TermsPage() {
-  return (
-    <LegalPage
-      title={siteCopy.routes.termsOfUse.title}
-      intro={siteCopy.routes.termsOfUse.intro}
-      sections={termsSections}
-    />
-  );
+  return <LegalPage title="Terms of Use" intro={termsIntro} sections={termsSections} />;
 }

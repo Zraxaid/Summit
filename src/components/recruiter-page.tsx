@@ -1,66 +1,72 @@
-"use client";
-
-import { DirectionMarquee } from "@/components/motion";
-import {
-  BenefitsSection,
-  FastFiveSection,
-  FounderSection,
-  PartnershipSection,
-  PerformanceDashboardSection,
-  QuarterlyChartSection,
-  StatTriadSection,
-  SwitcherSection,
-} from "@/components/sections";
-import { RecruiterClosingQuoteSection } from "@/components/sections/recruiter-closing-quote";
-import { RecruiterHero } from "@/components/sections/recruiter-hero";
-import { RecruiterInstagramSection } from "@/components/sections/recruiter-instagram";
-import { RecruiterIntroSection } from "@/components/sections/recruiter-intro";
-import { RecruiterMissionSplitSection } from "@/components/sections/recruiter-mission-split";
-import { RecruiterTestimonialsSection } from "@/components/sections/recruiter-testimonials";
-import { RecruiterVideoSection } from "@/components/sections/recruiter-video";
-import { RecruiterWhySummitSection } from "@/components/sections/recruiter-why-summit";
-import { TalkToRecruiterSection } from "@/components/sections/talk-to-recruiter";
+import { LeadForm } from "@/components/lead-form";
+import { CheckList, PageHero, TextLink } from "@/components/site/blocks";
 import { JoinTeamButton } from "@/components/site-shell";
-import { siteCopy } from "@/lib/copy";
 import type { Recruiter } from "@/lib/recruiters";
-import { homeData } from "@/lib/site-data";
+import { disclosures, keyFacts, paths, recruiterPage } from "@/lib/recruiting-content";
 
+/**
+ * Recruiter referral page (e.g. /jackson-richards).
+ *
+ * Only the recruiter's configured name and slug are rendered. The recruiter
+ * data modules still contain placeholder stats, testimonials, roles, cities
+ * and quotes that have NOT been verified; they are intentionally not shown.
+ * See docs/content-approvals.md before surfacing any of them.
+ */
 export function RecruiterPage({ recruiter }: { recruiter: Recruiter }) {
   return (
-    <div className="home-page recruiter-page">
-      <RecruiterHero recruiter={recruiter} />
-      <RecruiterIntroSection recruiter={recruiter} />
-      <RecruiterVideoSection recruiter={recruiter} />
-      <StatTriadSection />
+    <>
+      <PageHero
+        eyebrow={recruiterPage.eyebrow}
+        title={`${recruiterPage.titlePrefix} ${recruiter.name}`}
+        lead={recruiterPage.lead}
+      >
+        <a href="#application" className="button button-primary button-large">
+          Go to the application
+        </a>
+        <JoinTeamButton variant="outline" className="button-large">
+          Open the quick form
+        </JoinTeamButton>
+      </PageHero>
 
-      <DirectionMarquee items={homeData.breakMarquee} />
-
-      <section className="cta-band cta-band-dark">
-        <p>{siteCopy.routes.home.sections.firstCtaBand.caption}</p>
-        <JoinTeamButton className="wide-cta" />
+      <section className="section tone-light" aria-labelledby="recruiter-about-title">
+        <div className="container split">
+          <div>
+            <h2 id="recruiter-about-title">{recruiterPage.aboutTitle}</h2>
+            <p className="prose">{recruiterPage.aboutBody}</p>
+            <dl className="facts facts-stacked facts-on-light">
+              {keyFacts.map((fact) => (
+                <div key={fact.term} className="fact">
+                  <dt>{fact.term}</dt>
+                  <dd>{fact.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3>Choose a path to learn more</h3>
+            <ul className="link-list">
+              {paths.map((path) => (
+                <li key={path.id}>
+                  <TextLink href={path.href}>{path.title}</TextLink>
+                </li>
+              ))}
+              <li>
+                <TextLink href="/about">About the team</TextLink>
+              </li>
+            </ul>
+            <CheckList items={[disclosures.terms]} variant="minus" />
+          </div>
+        </div>
       </section>
 
-      <QuarterlyChartSection />
-      <RecruiterWhySummitSection recruiter={recruiter} />
-      <RecruiterMissionSplitSection recruiter={recruiter} />
-      <RecruiterTestimonialsSection recruiter={recruiter} />
-      <SwitcherSection />
-      <BenefitsSection />
-
-      <DirectionMarquee items={homeData.valueMarquee} invert />
-
-      <section className="cta-band">
-        <JoinTeamButton className="wide-cta" />
+      <section id="application" className="section" aria-labelledby="recruiter-form-title">
+        <div className="container narrow">
+          <h2 id="recruiter-form-title">{recruiterPage.formTitle}</h2>
+          <div className="apply-form-card">
+            <LeadForm recruiterSlug={recruiter.slug} />
+          </div>
+        </div>
       </section>
-
-      <FastFiveSection />
-      <PerformanceDashboardSection />
-      <FounderSection />
-
-      <RecruiterInstagramSection recruiter={recruiter} />
-      <PartnershipSection />
-      <TalkToRecruiterSection recruiter={recruiter} />
-      <RecruiterClosingQuoteSection recruiter={recruiter} />
-    </div>
+    </>
   );
 }

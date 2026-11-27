@@ -1,3 +1,16 @@
+/**
+ * LEGACY COPY. Not rendered by the current public site.
+ *
+ * The new recruiting site reads from src/lib/recruiting-content.ts,
+ * src/lib/legal-content.ts and src/lib/lead/schema.ts. This object is kept
+ * only because the retained legacy section components (src/components/sections)
+ * and recruiter data still import it.
+ *
+ * routes.home.sections contains UNVERIFIED claims (production figures, team
+ * counts, percentages, "highest commissions", "exclusive leads", "A-rated
+ * carriers", named testimonials). Do not reuse any of it publicly without the
+ * owner's documented approval of a source. See docs/content-approvals.md.
+ */
 export const siteCopy = {
   global: {
     header: {

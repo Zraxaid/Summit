@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 
 import { siteConfig } from "@/lib/site-config";
 
-export const alt = `${siteConfig.brand} — recruiting that moves.`;
+export const alt = `${siteConfig.brand}: life insurance agent careers`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -61,7 +61,7 @@ export default async function OpengraphImage() {
               textTransform: "uppercase",
             }}
           >
-            Recruiting that moves
+            Life insurance agent careers
           </span>
           <strong
             style={{
@@ -72,7 +72,7 @@ export default async function OpengraphImage() {
               maxWidth: 980,
             }}
           >
-            Build an insurance career with real momentum.
+            Build a life insurance career with a team behind you.
           </strong>
         </div>
 
@@ -84,7 +84,7 @@ export default async function OpengraphImage() {
           }}
         >
           <span style={{ fontSize: 24, color: "#9ea5b8", letterSpacing: 4 }}>
-            summitfinancialrecruiting.com
+            {siteConfig.domainLabel}
           </span>
           <span
             style={{
@@ -97,7 +97,7 @@ export default async function OpengraphImage() {
               fontWeight: 700,
             }}
           >
-            JOIN THE TEAM
+            APPLY
           </span>
         </div>
       </div>

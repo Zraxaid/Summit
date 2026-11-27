@@ -1,132 +1,127 @@
-# Summit Financial Recruiting
+# Summit Impact Group recruiting site
 
-Marketing site for Summit Financial Recruiting — a single-page recruiting
-funnel for an insurance agency. Built with Next.js (App Router, React 19)
-and Framer Motion.
+Public recruiting website for Summit Impact Group, a team-based life
+insurance agency. Canonical domain: https://www.summitimpactgroup.co.
+Next.js 16 App Router, React 19, TypeScript, Tailwind 4 (base layer only;
+styles live in `src/app/globals.css` with tokens in `src/app/tokens.css`).
 
-## What's here
+This is separate from the internal hub. Do not link the internal hub from
+public pages.
 
-- A long-scroll marketing homepage with 22 sections (hero, stat triad,
-  marquees, mission essay, testimonials, KPI dashboard, "Fast Five"
-  process, performance chart, partnership diamond, final CTA, closing
-  quote).
-- A shared `JOIN THE TEAM` lead modal with focus trap, escape/backdrop
-  close, blur-based validation, and an `aria-live` status region.
-- Legal pages at `/terms-of-use` and `/privacy-policy`.
-- A development `/api/lead` endpoint that acks form submissions for
-  local testing — wire this to a real CRM / Wix Forms / HubSpot
-  endpoint before launch.
-- SEO surface: per-route metadata, OpenGraph + Twitter tags, a
-  dynamically generated 1200x630 OG image, `robots.txt`, `sitemap.xml`.
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Nov 23 single-page home: hero/video, four benefits, five team members and dated submitted AP, six steps, six FAQs, one booking CTA |
+| `/new-to-insurance` | State-dependent licensing outline, practice, carrier readiness |
+| `/licensed-agents` | Transition, contracting, onboarding, what is not promised |
+| `/team-builders` | Leading a team, onboarding visibility, accountability, discovery |
+| `/about` | Agency, ownership, team structure, contact |
+| `/apply` | Application. Accepts `?path=` and `?recruiter=` (configured slugs only) |
+| `/[recruiter]` | Recruiter referral pages, e.g. `/jackson-richards`, `/louis-armitage` |
+| `/privacy-policy`, `/terms-of-use` | Legal |
+| `/api/lead` | POST application endpoint |
+| `/robots.txt`, `/sitemap.xml`, `/opengraph-image` | SEO |
+
+## Where to edit what
+
+- **Homepage copy:** `src/lib/homepage-content.ts` (Nov 23 owner brief, team, steps, FAQ, video/booking links, dated submitted AP). Homepage styles: `src/components/home-page.css`.
+- **Other public copy:** `src/lib/recruiting-content.ts` (retained path pages, disclosures, form copy; its prior home copy is no longer rendered).
+- **Legal copy:** `src/lib/legal-content.ts`.
+- **Form fields, limits and stored option values:** `src/lib/lead/schema.ts`. Stored values match the previous site exactly; only the visible labels changed.
+- **Site config (domain, contact, Instagram, optional agent portal):** `src/lib/site-config.ts`.
+- **Recruiters:** `src/lib/recruiters/`. Add a module and register it in `index.ts`. Pages render only the recruiter's name; other fields are placeholders (see `docs/content-approvals.md`).
+- **Legacy:** `src/lib/copy.ts`, `src/lib/site-data.ts` (except `LegalSection`), `src/components/sections/` and `src/components/motion/` belong to the previous single-page funnel. They are kept for compatibility but are **not rendered** and contain unverified claims.
+- `docs/copy-inventory.md` is a short inventory pointing at these modules. Update it when you add a page or section. (The root `COPY.md` is the outdated legacy inventory in a non-UTF-8 encoding.)
+
+### Content rules
+
+No income, production, team-size or percentage claims, testimonials, lead
+promises, commission or contract levels, or carrier ratings unless the owner
+has approved a source. Keep "1099, commission-based, not salaried, earnings
+not guaranteed" and "licensing required to sell, requirements vary by state"
+clear. Plain language, no em dashes, no emojis. The browser tests prohibit em dashes and unsupported hype. Retained non-home routes still prohibit dollar/percentage claims; the homepage tests assert the specific owner-supplied statements and dated submitted AP instead. See `docs/proposals/2026-11-23-homepage-direction.md` for scope and pre-launch checks. The local homepage is not independently verified carrier/contract documentation.
+
+## Lead capture
+
+`POST /api/lead` accepts `{ firstName, lastName, email, phone, state, age,
+licensed, commission, commitment, motivation, referredBy, consent, recruiter,
+utm: { utm_source, utm_medium, utm_campaign, utm_term, utm_content }, path? }`
+and responds `{ ok, message }` only.
+
+| Situation | Status | Email |
+| --- | --- | --- |
+| Invalid JSON or not an object | 400 | none |
+| Missing, invalid or whitespace-only fields, consent not `true` | 400 | none |
+| Body over 20,000 characters | 413 | none |
+| Supabase not configured, insert error or timeout | 503 (retry message) | none |
+| Saved | 200 | sent; outcome written to `email_status`/`email_error`/`email_to`/`email_from` |
+| Saved, email missing key, no recipient, failed or threw | 200 | recorded on the row and logged; the applicant is not asked to resubmit |
+| Saved, email-status update fails | 200 | logged as `lead.email_status_update_failed` |
+
+Code: `src/lib/lead/handler.ts` (logic, dependency-injected),
+`adapters.ts` (Supabase and Resend), `routing.ts` (notification routing,
+unchanged behavior), `email.ts`, `messages.ts`, and the thin route
+`src/app/api/lead/route.ts`. Logs are single-line JSON with
+`scope: "lead"` and an `event` such as `lead.persisted`,
+`lead.persist_failed`, `lead.notify_failed`. They contain no names, emails,
+phone numbers or answers. Provider errors are truncated and redacted.
+
+Attribution: recruiter pages send their slug; everything else sends
+`"summit"`. `/apply?recruiter=<slug>` is honored only for configured slugs.
+UTMs come from the current URL, or from the last UTM set seen in the same
+browser tab (sessionStorage), so a visitor who lands on `/?utm_source=x` and
+then opens `/apply` is still attributed.
+
+The optional `path` is validated and emailed but not stored, because the table
+has no column for it. See `docs/proposals/optional-lead-path-column.md`.
+
+Environment variables are documented in `.env.example`. Without Supabase
+credentials the endpoint now fails honestly (503) instead of reporting
+success.
 
 ## Local development
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in Supabase + Resend keys for lead-capture
-npm run dev                  # next dev — http://localhost:3000
-npm run build                # production build (turbopack)
-npm run lint                 # eslint
+npm run dev:webpack          # or: npm run dev
+npm run lint
+npm run build:webpack        # Webpack/WASM build (use where native SWC is blocked)
 ```
 
-### Lead-capture environment variables
+## Tests
 
-The modal posts to `/api/lead`, which persists to Supabase and emails a
-notification via Resend. With no env vars set the endpoint still returns
-success to the visitor but the submission is dropped server-side (with a
-warning logged). Setup steps:
-
-1. **Supabase** — the leads project lives at
-   `https://supabase.com/dashboard/project/auyeqzcprfnoyaquqklc`. Grab the
-   service role key from *Settings → API* and set `SUPABASE_SERVICE_ROLE_KEY`.
-2. **Resend** — create an account at https://resend.com, copy the API key
-   into `RESEND_API_KEY`. The default `from` uses Resend's shared
-   `onboarding@resend.dev` so no domain verification is needed for v1.
-3. **Recipient** — `LEAD_NOTIFICATION_EMAIL` defaults to
-   `protegionlife@gmail.com` (the Resend account owner). While the account
-   has no verified domain, Resend's testing mode can **only deliver to that
-   owner address** — sending to any other recipient is rejected. To notify a
-   different address, verify a domain at resend.com/domains and set
-   `LEAD_NOTIFICATION_FROM` to an address on that domain. Every lead is saved
-   to Supabase regardless of email outcome (`email_status` / `email_error`
-   columns record what happened).
-
-Set the same variables on Vercel (or wherever you deploy) under
-*Project Settings → Environment Variables*.
-
-Useful routes:
-
-- `/` — home
-- `/terms-of-use`
-- `/privacy-policy`
-- `/api/lead` — POST (form submission)
-- `/robots.txt`, `/sitemap.xml`, `/opengraph-image`
-
-## Where to edit what
-
-### Visible copy
-
-Every visible string lives in [`src/lib/copy.ts`](src/lib/copy.ts). Edit
-strings there and they propagate everywhere — testimonials, fast-five
-steps, eyebrows, headlines, modal labels, legal intros, etc.
-
-`COPY.md` is a flat product-owner-facing inventory derived from the
-same content. If you change `copy.ts`, update `COPY.md` in the same PR
-(there is no automated round-trip yet).
-
-### Imagery and external URLs
-
-`src/lib/site-data.ts` carries everything non-textual: image URLs,
-testimonial portrait/video URLs, chart values, partner data, social
-links. Summit-owned URLs are gated behind a `summitLinks` config at the
-top of the file — set those once and every CTA picks them up.
-
-### Design tokens (color, spacing, motion)
-
-CSS custom properties live in [`src/app/tokens.css`](src/app/tokens.css).
-Add or rename a token there; never hardcode hex values in component
-CSS. Existing legacy aliases (`--background`, `--foreground`, `--card`)
-are kept so older selectors continue to resolve.
-
-### Motion primitives
-
-[`src/components/motion/`](src/components/motion) holds the reusable
-animation building blocks:
-
-| Primitive            | Purpose                                          |
-| -------------------- | ------------------------------------------------ |
-| `Reveal`             | Fade + lift on scroll, honors reduced motion     |
-| `useAnimatedNumber`  | Count-up hook for KPI displays                   |
-| `DirectionMarquee`   | Scroll-direction-aware horizontal marquee        |
-| `PhotoPanel`         | `next/image` wrapper used by every photo surface |
-| `math.ts`            | `clamp`, `wrap`, easings, motion duration tokens |
-
-### Section components
-
-[`src/components/sections/`](src/components/sections) — one file per
-homepage section. `components/home-page.tsx` is now a thin layout
-composer that imports from the section barrel.
-
-### Site shell, modal, partner logos
-
-- `src/components/site-shell.tsx` — sticky header, footer, scroll
-  progress bar, `JoinTeamButton`, `useJoinTeamModal` context.
-- `src/components/lead-modal.tsx` — the lead-capture dialog.
-- `src/components/partner-logos.tsx` — custom SVG partner marks.
-
-## Deploy target
-
-Vercel-compatible Next.js project. Production build:
+No test touches live services.
 
 ```bash
-npm run build && npm start
+npm run test:unit            # handler, schema, routing; in-memory fakes, no browser, no server
+npx playwright install chromium   # once, if the browser is not installed
+npm run build:webpack        # the e2e server runs the production build
+npm run test:e2e             # starts `next start` on 127.0.0.1:3107 and runs browser tests
 ```
 
-For Vercel: connect the repository, set the project root to the repo
-root, no special build configuration needed.
+The e2e server overrides lead variables (Supabase points at a closed local
+port, no Resend key), aborts all non-local browser requests, and mocks
+`/api/lead` in browser tests. `tests/e2e/api.spec.ts` calls the real local
+route to confirm it returns 400/503 and never fake success. Set `E2E_PORT` to
+change the port. If you set `E2E_SERVER_COMMAND` to use a different server,
+the API spec is skipped.
 
-## Open questions
+## Deploy
 
-The latest audit (see `AUDIT.md`) lists open questions for the product
-owner — primarily around final imagery, partner mark licensing, and
-real form-submission backend.
+Vercel-compatible. Set the environment variables from `.env.example` in the
+Vercel project. Nothing in this repository deploys automatically.
+
+## Monthly numbers update
+
+Homepage figures (Our Numbers, Lou and Evan's producing/building) come from
+`src/data/numbers.json` and show completed months only. Once a month:
+
+1. Retention (Atlas CRM) → Analytics → More → Export this view → Custom range
+   covering last month → Download CSV.
+2. `node scripts/update-numbers.mjs --csv <export.csv> --month YYYY-MM`
+   (add `--team "<leaderAgentId>=Name:agentId,..."` if a reporting line changed).
+3. Delete the raw export (it contains client personal information).
+4. Check the page locally, then publish.
+
+The script refuses the current (unfinished) month and months with no rows.

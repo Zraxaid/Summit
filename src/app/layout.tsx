@@ -22,17 +22,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s · ${siteConfig.brand}`,
+    template: `%s | ${siteConfig.brand}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.brand,
   authors: [{ name: siteConfig.brand }],
   keywords: [
-    "insurance recruiting",
-    "impact group",
-    "agent careers",
+    "life insurance careers",
+    "insurance agent recruiting",
+    "become a life insurance agent",
+    "licensed agent opportunities",
     "Summit Impact Group",
-    "insurance agents",
   ],
   alternates: {
     canonical: "/",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.brand} — recruiting that moves.`,
+        alt: `${siteConfig.brand}: life insurance agent careers`,
       },
     ],
   },
@@ -77,10 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-    >
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <SiteShell>{children}</SiteShell>
       </body>

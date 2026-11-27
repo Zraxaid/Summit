@@ -23,7 +23,11 @@ const recruiterRegistry: Record<string, Recruiter> = {
 };
 
 export function getRecruiter(slug: string): Recruiter | null {
-  return recruiterRegistry[slug] ?? null;
+  // Own-property check so paths like /constructor or ?recruiter=toString do
+  // not resolve to Object.prototype members.
+  return Object.prototype.hasOwnProperty.call(recruiterRegistry, slug)
+    ? recruiterRegistry[slug]
+    : null;
 }
 
 export function getAllRecruiterSlugs(): string[] {

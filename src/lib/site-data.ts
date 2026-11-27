@@ -11,8 +11,10 @@ const summitAddress = siteCopy.global.footer.address;
 const summitPhone = siteCopy.global.footer.phoneLabel;
 const summitPhoneRaw = "+18052313858";
 
-// Real Summit URLs. Update here and every CTA picks them up.
-const SUMMIT_HOME = "https://www.summitfinancialrecruiting.com/";
+// LEGACY: retained only because the recruiter data modules and legacy
+// section components import these. The new public footer uses the verified
+// Instagram URL from src/lib/site-config.ts and does not render the X or
+// LinkedIn URLs below, which have not been verified.
 const summitSocial = {
   instagram: "https://www.instagram.com/summitimpactgroup/",
   x: "https://x.com/SummitImpactG",
@@ -219,7 +221,12 @@ function makeSection(title: string, body: string[]): LegalSection {
   };
 }
 
-export const termsSections: LegalSection[] = [
+/**
+ * @deprecated LEGACY legal copy. Not rendered. It referenced fields the form
+ * does not collect (birthday, relocation). Current copy lives in
+ * src/lib/legal-content.ts.
+ */
+export const legacyTermsSections: LegalSection[] = [
   makeSection("Acceptance", [
     "By using Summit's website, you agree to these terms and any additional policies referenced here.",
     "If you do not agree, you should stop using the site and avoid submitting recruiting information through the application flow.",
@@ -299,7 +306,8 @@ export const termsSections: LegalSection[] = [
   ]),
 ];
 
-export const privacySections: LegalSection[] = [
+/** @deprecated LEGACY legal copy. Not rendered. See src/lib/legal-content.ts. */
+export const legacyPrivacySections: LegalSection[] = [
   makeSection("Overview", [
     "This policy explains how Summit collects, uses, stores, and shares personal information from site visitors and applicants.",
   ]),
