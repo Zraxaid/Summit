@@ -109,19 +109,16 @@ the API spec is skipped.
 
 ## Deploy
 
-Vercel-compatible. Set the environment variables from `.env.example` in the
-Vercel project. Nothing in this repository deploys automatically.
+Vercel deploys pushes to the production repository's main branch. Keep production environment variables in Vercel, never in Git.
 
 ## Monthly numbers update
 
-Homepage figures (Our Numbers, Lou and Evan's producing/building) come from
-`src/data/numbers.json` and show completed months only. Once a month:
+The homepage shows completed monthly team submitted annual premium, starting January 2026. Use a dedicated, independent checkout of production main outside any cloud-synced folder, with the production remote named `upstream-zraxaid`. Keep the private generator baseline in the ignored `private/numbers-full.json`. Install the locked dependencies and use the production build environment.
 
-1. Retention (Atlas CRM) → Analytics → More → Export this view → Custom range
-   covering last month → Download CSV.
-2. `node scripts/update-numbers.mjs --csv <export.csv> --month YYYY-MM`
-   (add `--team "<leaderAgentId>=Name:agentId,..."` if a reporting line changed).
-3. Delete the raw export (it contains client personal information).
-4. Check the page locally, then publish.
+After month end, verify the Retention export includes the full team and all submission dates in the month. Reconcile the annual-premium total in cents, then run:
 
-The script refuses the current (unfinished) month and months with no rows.
+```sh
+scripts/publish-month.sh YYYY-MM /absolute/path/to/complete-export.csv VERIFIED_DOLLARS.CENTS
+```
+
+The publisher compares the generated result with the verified figure, refuses historical edits and unrelated changes, runs lint, types, unit tests and a production build, and pushes only the public monthly data file. Repeating a successful month is a no-op. Confirm the production homepage shows the new month and total. Remove the raw export after use; never commit it.
