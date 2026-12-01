@@ -32,13 +32,15 @@ export const siteConfig = {
   instagramUrl: "https://www.instagram.com/summitimpactgroup/",
   /** Verified Nov 25, 2026: company page lists summitimpactgroup.co. */
   linkedinUrl: "https://www.linkedin.com/company/summit-impact-group/",
-  /** Facebook page not yet confirmed (Linktree link is misspelled and private). Set the real URL to show it. */
-  facebookUrl: null as string | null,
+  /** Verified Dec 1, 2026: Summit Impact Group page (Brendan is admin). */
+  facebookUrl: "https://www.facebook.com/profile.php?id=61574307879839" as string | null,
+  /** Verified Dec 1, 2026: @SummitImpactG, signed in as Summit. */
+  xUrl: "https://x.com/SummitImpactG",
   /** Optional link for existing agents. Hidden unless configured. */
   agentPortalUrl: readAgentPortalUrl(),
 } as const;
 
-export type SocialId = "instagram" | "linkedin" | "facebook";
+export type SocialId = "instagram" | "linkedin" | "facebook" | "x";
 
 /** Public profiles in display order. No TikTok: Summit does not have one. */
 export const socialLinks: ReadonlyArray<{ id: SocialId; label: string; url: string }> = (
@@ -46,5 +48,6 @@ export const socialLinks: ReadonlyArray<{ id: SocialId; label: string; url: stri
     { id: "instagram", label: "Instagram", url: siteConfig.instagramUrl },
     { id: "linkedin", label: "LinkedIn", url: siteConfig.linkedinUrl },
     { id: "facebook", label: "Facebook", url: siteConfig.facebookUrl },
+    { id: "x", label: "X", url: siteConfig.xUrl },
   ] as const
 ).flatMap((link) => (link.url ? [{ id: link.id, label: link.label, url: link.url }] : []));

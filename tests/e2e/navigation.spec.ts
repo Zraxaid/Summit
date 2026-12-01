@@ -186,7 +186,7 @@ test("skip link moves focus to main content", async ({ page }) => {
   await expect(page).toHaveURL(/#main-content$/);
 });
 
-test("public social links are limited to the verified Instagram and LinkedIn profiles", async ({ page }) => {
+test("public social links are limited to the verified Instagram, LinkedIn, Facebook and X profiles", async ({ page }) => {
   await page.goto("/about");
   const external = await page
     .locator('a[href^="http"]')
@@ -195,10 +195,12 @@ test("public social links are limited to the verified Instagram and LinkedIn pro
   expect(offsite).toEqual([
     "https://www.instagram.com/summitimpactgroup/",
     "https://www.linkedin.com/company/summit-impact-group/",
+    "https://www.facebook.com/profile.php?id=61574307879839",
+    "https://x.com/SummitImpactG",
   ]);
 });
 
-test("home page has only the booking and verified social links, plus the video-derived fallback", async ({
+test("home page has only the verified social links, plus the video-derived fallback", async ({
   page,
 }) => {
   await page.goto("/");
@@ -211,9 +213,10 @@ test("home page has only the booking and verified social links, plus the video-d
   const offsite = links.filter((l) => !l.href.startsWith("http://127.0.0.1"));
   const intended = [...new Set(offsite.filter((l) => !l.inVideo).map((l) => l.href))].sort();
   expect(intended).toEqual([
-    "https://calendar.app.google/YsqNLRLM1kN9jatv7",
+    "https://www.facebook.com/profile.php?id=61574307879839",
     "https://www.instagram.com/summitimpactgroup/",
     "https://www.linkedin.com/company/summit-impact-group/",
+    "https://x.com/SummitImpactG",
   ]);
   // Anything else must be the video's own fallback link.
   const videoSrc = await page.locator("video source").first().getAttribute("src");
