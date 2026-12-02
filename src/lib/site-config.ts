@@ -5,8 +5,9 @@
  */
 
 function readAgentPortalUrl(): string | null {
-  // Must be explicitly configured. Never guessed, never the internal hub.
-  const raw = process.env.NEXT_PUBLIC_AGENT_PORTAL_URL?.trim();
+  // Agent login goes to the Summit Team Hub (sign-in and owner approval required).
+  // NEXT_PUBLIC_AGENT_PORTAL_URL can override it.
+  const raw = process.env.NEXT_PUBLIC_AGENT_PORTAL_URL?.trim() || "https://summit-hub-approvals.netlify.app/sign-in";
   if (!raw) return null;
   try {
     const url = new URL(raw);

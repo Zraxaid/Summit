@@ -240,6 +240,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <div>
               <span>© 2026 Summit Impact Group</span>
               <nav aria-label="Footer">
+                {siteConfig.agentPortalUrl ? (
+                  <a href={siteConfig.agentPortalUrl} rel="noopener noreferrer">Agent login</a>
+                ) : null}
                 <Link href="/privacy-policy">Privacy Policy</Link>
                 <Link href="/terms-of-use">Terms of Use</Link>
               </nav>
