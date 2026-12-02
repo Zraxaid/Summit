@@ -1607,3 +1607,6 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Agent Hub link in the header */
+.agent-hub-link{color:#38bdf8 !important}

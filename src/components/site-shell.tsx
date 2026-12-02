@@ -197,6 +197,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
             <nav className="primary-nav" aria-label="Primary">
               {navLinks()}
+              {siteConfig.agentPortalUrl ? (
+                <a href={siteConfig.agentPortalUrl} className="nav-link agent-hub-link" rel="noopener noreferrer">
+                  Agent Hub
+                </a>
+              ) : null}
             </nav>
 
             <div className="header-actions">
@@ -223,6 +228,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
           <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile" hidden={!menuOpen}>
             {navLinks(closeMenu)}
+            {siteConfig.agentPortalUrl ? (
+              <a href={siteConfig.agentPortalUrl} className="nav-link agent-hub-link" rel="noopener noreferrer" onClick={closeMenu}>
+                Agent Hub
+              </a>
+            ) : null}
             <Link href="/apply" className="button button-primary button-block" onClick={closeMenu}>
               {isSinglePageHome ? "Apply now" : "Start your application"}
             </Link>
